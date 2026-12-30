@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; img-src blob: data: 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ShareShield • Screenshot editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="row">
+<svg width="34" height="40" viewBox="0 0 40 48" aria-hidden="true"><path fill="#ff354e" d="M20 0L39 7V23Q39 36 20 47Q1 36 1 23V7Z"/><path fill="#121318" d="M33 11H14C5 11 6 23 14 23L25 25V28H8V33H26C35 33 34 21 27 20L15 18V16H33Z"/></svg>
+<strong>ShareShield</strong>
+<span id="privacy"></span><button id="lang"></button></div></header>
+<main>
+<section class="row"><div><h1 id="headline"></h1><p id="intro"></p></div><button id="open"></button></section>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="compareFile" accept="image/png" hidden>
+<article>
+<div>
+<div class="panel">
+<nav class="row"><b id="source"></b><div class="row"><button id="undo"></button><button id="redo"></button><button id="peek"></button></div></nav>
+<div class="mat" id="mat"><canvas id="photo" aria-label="Screenshot"></canvas></div>
+<footer class="row"><span id="hint"></span><button id="zoom"></button></footer>
+</div>
+<div class="row foot"><button id="reset"></button><button id="clear"></button></div>
+<details><summary id="how"></summary><p id="method"></p></details>
+</div>
+<aside class="panel">
+<h2 id="label"></h2>
+<div class="switch"><button id="hide"></button><button id="mode"></button></div>
+<button id="scan"></button>
+<p id="progress" role="status"></p>
+<div class="row sub"><strong id="fields"></strong><button id="all"></button></div>
+<div id="list"></div>
+<div class="row" id="stylebar"><b id="styleTitle"></b><div class="switch"><button id="tags"></button><button id="plain"></button></div></div>
+<p id="limit"></p>
+<hr>
+<h2 id="audit"></h2>
+<p id="warning" role="status"></p>
+<div role="status" id="status"></div>
+<label id="consent"><input type="checkbox" id="review"><span id="reviewText"></span></label>
+<button id="verify"></button>
+<button id="fail"></button>
+<button id="compare" hidden></button><p id="match" role="status"></p>
+</aside>
+</article>
+</main>
+<script src="vendor/engine.js"></script><script src="detect.js"></script><script src="app.js"></script>
+</body></html>

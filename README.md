@@ -1,208 +1,37 @@
-<h1 align="center">🚀 Hackathon Starter Project</h1>
-<h3 align="center"><em>Your complete template for a winning hackathon submission — by Hack University</em></h3>
+# ShareShield
+A student needs to prove enrollment. Their name, email and ID appear on the same screen. ShareShield lets them share only the confirmation and checks the exported PNG on their device.
 
----
+**Start here** · [Open the source](index.html) · [Run the prototype](prototype/README.md) · [Watch the demo](demo-video/ShareShield-Judges.mp4) · [Test results](TESTS.md)
 
-## 👋 New to hackathons? Start here
+**Try the failure case first.** Select **Cover all**, then **Test a 1-pixel error**. A single altered pixel blocks the download. Select **Verify PNG** to check the clean copy. A passing check applies only to the regions you chose to hide.
 
-Welcome! This template gives you **everything judges expect in a submission**, already organized. You just fill in the blanks.
+![Student profile with three labeled masks and its export check](gallery/verified.png)
 
-**Quick Start (5 minutes):**
+## Try it offline
+Extract the ZIP and open **index.html** in a current desktop browser with JavaScript enabled. Keep the vendor folder next to the scripts. No build, account or server is required. The standalone HTML contains the same scripts and English OCR model. Select Español to use Spanish controls.
 
-1. **Click the green "Use this template" button** (top right) → "Create a new repository" — or fork/clone this repo.
-2. **Make your repository public** so judges can see it.
-3. Replace the placeholder text in this README with your project info.
-4. Put your code in the repo and fill in the 4 guides below as you go.
-5. Submit your repo link on Devpost before the deadline. Done! ✅
+## Two mask styles
+Labeled replaces every selected pixel with an opaque base, then adds diagonal lines, a lock and a generic category. The label never copies OCR text. Small selections simplify to a lock or solid fill. Solid hides the category too. Changing the style invalidates any previous verification. Keep only always uses solid navy.
 
----
+## Try the sample
+1. Choose **Cover all** on the fictional profile. This uses predefined sample rectangles. **Find private details** runs real text recognition separately.
+2. Select **Test a 1-pixel error**. The test changes one pixel on a temporary canvas. The app refuses to download the faulty export.
+3. Select **Verify PNG**. Expect 61,009 covered pixels checked. Download the file and select **Compare saved PNG** to check its exact bytes against the verified blob before editing again.
+4. Reset. Choose **Keep only** and **Keep enrollment only**. Review the visible area, check the box and verify. The 850 × 77 confirmation remains visible. The other 469,150 pixels are opaque navy.
+5. Paste, drop or open a fictional PNG, JPEG or WebP. Drag over private details or select Keep only to reveal just one fact. Use 1:1 for fine detail. Review any OCR suggestions, then check the visible content yourself. Use Ctrl/Cmd+Z to undo and Ctrl/Cmd+Shift+Z to redo. Escape closes the original preview. Switching modes clears the selection after confirmation.
 
-## 🗺 Repository Map
+## What gets checked
+- app.js draws the export onto a fresh canvas and decodes the resulting PNG. Labeled mode compares protected pixels against a separate mask rendered on a blank canvas. Both must be fully opaque. Solid mode and Keep only check RGBA (20, 33, 58, 255). Overlaps count once. The separate review warning uses the union of rectangles. Undo, editing and replacing the file invalidate old results.
+- Compare saved PNG reads a user-selected file and compares its length and every byte with the current verified export. It does not upload files. A re-encoded image may look identical and still differ. The comparison is local and temporary, not a digital signature.
+- detect.js runs Tesseract in a disposable worker. Only categories and coordinates are sent back. An isolated @ in a date is insufficient for an email match. QR detection depends on browser support. The app has no analytics or cloud requests.
+- The original is kept in memory for editing. Only share the verified export. Limits are 15 MB, 12 MP and 8192 px per side. Transparency is flattened over white on import. Only one frame is used.
 
-```
-starter-hackathon-project/
-├── README.md            ← your project's front page (this file — fill it in!)
-├── devpost/             ← 🏆 how to submit on Devpost + write-up template
-├── prototype/           ← ⚙️ how to document setup so judges can run your code
-├── presentation/        ← 🎤 8-slide pitch structure + speaking guide
-└── demo-video/          ← 🎬 2-minute video script + recording playbook
-```
+## Limitations and tests
+Coverage proves nothing about sensitive details outside chosen masks. The English model can miss, misread or overselect text, including names in other languages. Review faces, addresses, codes and background details. Some older engines or restrictive local browser settings cannot run the WebAssembly worker. Manual editing works independently. If needed serve the folder locally with python -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000.
 
-**Your submission needs 5 things** — each one has a full guide:
+Use Node 20+ and run npm install, then npm test. Tests use DOM substitutes, native canvas, the bundled OCR model and real PNG encoding. They cover false email matches, repeated scans, review, undo/redo, 159 coverage comparisons, edge pixels, overlapping regions, stale results, changed files and the intentional one-pixel failure. Six external screenshot checks are summarized in TESTS.md. The gallery contains fictional data only.
 
-| # | Component | Guide | What's inside |
-|---|-----------|-------|---------------|
-| 1 | Project code + README | You are here 📍 | Fill-in template below |
-| 2 | Devpost write-up | [devpost/README.md](devpost/README.md) | Step-by-step submission + copy-paste write-up template |
-| 3 | Working prototype | [prototype/README.md](prototype/README.md) | Setup docs, .env safety, judge-proof fallbacks |
-| 4 | Presentation | [presentation/README.md](presentation/README.md) | 8-slide structure, timing, Q&A prep, demo insurance |
-| 5 | Demo video (2–3 min) | [demo-video/README.md](demo-video/README.md) | Timestamped script, recording & upload checklist |
+Run node portable.cjs to generate ShareShield.html. To rebuild the vendor bundle from installed dependencies run node build.cjs /path/to/eng.traineddata with the English tessdata_fast model. The bundle includes tesseract.js-core 7.0.0 LSTM and English trained data. See vendor/LICENSE.txt and vendor/eng-license.txt.
 
-> 💡 **Tip:** A simple, working, well-explained project beats a complex, broken one. Clarity over complexity — always.
-
----
-
-<h1 align="center">✨ Your Project Starts Here ✨</h1>
-
-> **How to use this template:** every section below has a 🧠 *why judges care*, a ✍️ *how to write it* (with sentence starters you can steal), and a real example. Delete the helper text once you've written yours — what's left IS your project README.
-
----
-
-# 🏷 Project Name + Tagline
-
-**🧠 Why judges care:** it's the first thing they read. A name + one vivid line can make them *want* to scroll down.
-
-**✍️ How to write it:** name it like a product, not a homework assignment. Then add one line: **[Product] helps [who] do [what] by [how].**
-
-| 😴 Plain | 🔥 Better |
-|---------|-----------|
-| "Hackathon Project — a flashcard app" | "**Cramless** — turn 80 pages of lecture notes into a study deck before your coffee gets cold ☕" |
-
-🛠 *Stuck on a name?* Try https://namelix.com (AI name generator) or smash two words together (Snap+Chat, Insta+Gram...).
-
----
-
-# 💡 Inspiration (the story)
-
-**🧠 Why judges care:** they fund/reward problems they BELIEVE. A story makes your problem real; a generic statement makes it forgettable.
-
-**✍️ How to write it:** start with a moment, not a market. Sentence starters:
-
-- "It started when one of us…"
-- "We asked 10 friends and 8 of them said…"
-- "The night before finals, we realized…"
-
-**Example:** *"It started when Maria spent 3 hours making flashcards the night before her bio final — and fell asleep before she could study them. We asked around: every single classmate had done the same thing. Studying tools shouldn't take longer than studying."*
-
-🛠 *Need a stat to back it up?* Search https://statista.com or Google Scholar — one number is plenty.
-
----
-
-# ⚡ What It Does
-
-**🧠 Why judges care:** if they can't repeat what your app does in one sentence, you lose them.
-
-**✍️ How to write it:** describe the user's journey in 3 beats — **they bring X → your app does Y → they walk away with Z.** No tech words allowed yet (no "API", no "model", no "database").
-
-**Example:** *"Drop in your messy lecture notes. Cramless reads them, finds what's actually testable, and hands you back a ready-to-study flashcard deck — in under 10 seconds."*
-
-✨ Bonus: add a screenshot or GIF right here. A picture of the product working is worth 500 words of description (record one fast with https://gifcap.dev).
-
----
-
-# 🔧 How We Built It
-
-**🧠 Why judges care:** this is where technical judges check you actually built something. Specifics = credibility.
-
-**✍️ How to write it:** don't just list logos — say one sentence about WHAT each piece does for you.
-
-- **Frontend:** React — *"the deck editor and review screen"*
-- **Backend:** Node.js + Express — *"handles uploads and talks to the AI"*
-- **AI / APIs:** OpenAI API — *"extracts key concepts from raw notes"*
-- **Database:** Firestore — *"saves decks per user"*
-- **Design / Team tools:** Figma, GitHub Projects
-
-✨ Bonus points: a tiny architecture diagram (draw it free at https://excalidraw.com) showing how the pieces talk to each other.
-
----
-
-# 🧗 Challenges We Ran Into
-
-**🧠 Why judges care:** this is the most HUMAN section. Struggle + fix = a team that can actually ship.
-
-**✍️ How to write it:** use the formula **"We hit X → we tried Y → we landed on Z."** Never write "we faced many challenges" — name ONE real one.
-
-**Example:** *"Our AI kept turning definitions into riddles 🙃. We rewrote the prompt 14 times, then added a validation pass that rejects any card without a clear answer. Card quality went from 'meme material' to 'actually useful.'"*
-
----
-
-# 🏅 Accomplishments That We're Proud Of
-
-**🧠 Why judges care:** confidence is contagious. This is your highlight reel — own it.
-
-**✍️ How to write it:** numbers and firsts. "First time any of us deployed an app", "works end-to-end in 9 seconds", "survived 25 test uploads without crashing".
-
-**Example:** *"In 12 hours, four people who met at check-in shipped a working AI product — deployed, demoed, and already used by 6 classmates sitting near us."*
-
----
-
-# 📚 What We Learned
-
-**🧠 Why judges care:** hackathons are learning events — judges literally score growth at student events.
-
-**✍️ How to write it:** one technical lesson + one team lesson beats five vague ones.
-
-**Example:** *"Technical: prompt engineering is 10% writing and 90% testing. Team: assigning one 'integration owner' in hour two saved us from merge hell at 3 AM."*
-
----
-
-# 🔮 What's Next
-
-**🧠 Why judges care:** it shows the idea has a life after tonight — that's what "potential" scores mean.
-
-**✍️ How to write it:** 3 steps max, increasing ambition. **Next week → next semester → the dream.**
-
-**Example:**
-- *Next week:* shareable deck links
-- *Next semester:* pilot with FIU study groups
-- *The dream:* the default study tool for every intro course in Florida
-
----
-
-# 👥 Team Members
-
-**🧠 Why judges care:** they want to know who did what — and so do future recruiters reading your repo.
-
-**✍️ How to write it:** name, role, one thing they owned, link. Make each person findable!
-
-**Example:**
-
-| Name | Role | Owned | Find them |
-|------|------|-------|-----------|
-| Maria P. | Frontend | Deck editor UI | [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/) |
-| Dev K. | Backend / AI | Prompt pipeline | [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/) |
-
----
-
-# ✅ Final Submission Checklist
-
-Check everything off before the deadline:
-
-- [ ] Repository is **public**
-- [ ] Main README filled in (this file)
-- [ ] Code pushed and runs (or prototype is well-demonstrated)
-- [ ] [devpost/README.md](devpost/README.md) completed and copied to Devpost
-- [ ] [prototype/README.md](prototype/README.md) has working setup steps
-- [ ] Slides ready ([presentation/README.md](presentation/README.md))
-- [ ] Demo video recorded & uploaded ([demo-video/README.md](demo-video/README.md))
-- [ ] All links work in incognito mode (test them!)
-- [ ] Submitted on Devpost **before the deadline**
-
----
-
-# 🛠 Helpful Resources
-
-**Writing & READMEs**
-- README Generator — https://readme.so/
-- GitHub README Guide — https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
-- Awesome README examples — https://github.com/matiassingers/awesome-readme
-
-**Visuals**
-- Excalidraw (architecture diagrams) — https://excalidraw.com
-- GifCap (record a product GIF in-browser) — https://gifcap.dev
-- Shields.io (README badges) — https://shields.io
-
-**Pitch & Submission**
-- Google Slides — https://docs.google.com/presentation/
-- Canva Pitch Templates — https://www.canva.com/presentations/templates/pitch-deck/
-- Devpost — https://devpost.com/
-
-**Free builder tools**
-- Google Cloud Free Tier — https://cloud.google.com/free
-- Vercel (free hosting) — https://vercel.com
-- MLH Hacker Resources — https://hackp.ac/resources
-
----
-
-<p align="center"><strong>Built with ❤️ by the Hack University community. No prior experience required — just show up and build.</strong></p>
-
+## Credits
+Michael S. Pagán De León · 305 CodeFest December 2026 student project. OpenAI ChatGPT assisted with concept, design, implementation, testing, demo and writing.
